@@ -43,7 +43,7 @@ Then you need to restart the System for PATH changes to fully propagate.
 
 If you just restart XAMPP/WAMP without restarting the machine the Client's DLL files (i.e. OCL.dll) will not be loaded (nor found) by PHP's php_oci8_12c.dll extension.
 ## Application Constants and messages
-All application error messages can be configured on the file Warai.php. The file is composed by the following sections:
+All application error messages can be configured on the file [Warai.php](https://github.com/ANamelessWolf/urabe-oracle/blob/master/Warai.php). The file is composed by the following sections:
 * **Errors** - Defines the error messages thrown by the application
 * **Captions** - Defines the caption or reserve words used by the application.
 * **Json nodes** - The name of the json nodes that uses the application when returning or reading a value from a json object.
