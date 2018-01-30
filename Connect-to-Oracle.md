@@ -19,6 +19,8 @@ Call the `create_connection()` method and saves the result as follows.
 
 `$conn = $kanojo->create_connection();`
 
+By default it connects using the host and service name like this example `//127.0.0.1/pdb_orcl`.
+
 The result creates a resource object specified on the [PHP: oci_connector](http://php.net/manual/en/function.oci-connect.php), after using the connection object, close it calling the method  [oci_close()](http://php.net/manual/en/function.oci-close.php).
 
 See testing [/testing/connection_tester.php](https://github.com/ANamelessWolf/urabe-oracle/blob/master/testing/connection_tester.php) for a complete example.
