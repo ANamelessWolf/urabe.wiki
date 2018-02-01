@@ -24,3 +24,5 @@ By default it connects using the host and service name like this example `//127.
 The result creates a resource object specified on the [PHP: oci_connector](http://php.net/manual/en/function.oci-connect.php), after using the connection object, close it calling the method  [oci_close()](http://php.net/manual/en/function.oci-close.php).
 
 See testing [/testing/connection_tester.php](https://github.com/ANamelessWolf/urabe-oracle/blob/master/testing/connection_tester.php) for a complete example.
+
+By default the application use UTF8 charset, to modify this value edit the constant value `DEFAULT_CHAR_SET` on Kanojo.php. For information on charset check [Choosing a Charset](https://docs.oracle.com/cd/B19306_01/server.102/b14225/ch2charset.htm)
