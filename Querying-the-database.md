@@ -96,10 +96,13 @@ The encoded query result
   "query": "SELECT * FROM USER",
   "error": null
 }
-Now if you select without a parser the data is stored in result is saved with the return value taken from the function oci_fetch_all. An array inside an array.
-The same result as above
+Now if you select without a parser the data stored in result is saved with the return value taken directly from the function oci_fetch_all. An array inside an array.
+The same query as above but with different result.
 {
-  "result": ["ID":[1,2],"U_NAME":["Michael","Jhon"]],
+  "result": {
+    "ID":[1,2],
+    "NAME":["Mike","Jhon"]
+  },
   "query_result": true,
   "query": "SELECT * FROM USER",
   "error": null
