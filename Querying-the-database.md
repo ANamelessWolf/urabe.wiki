@@ -80,9 +80,9 @@ The Urabe class implements a group of SQL Statements that returns a `QueryResult
 * **error** - An error message that occurred during the query execution.
 
 The Urabe select method, has to optional parameters:
-´´´
-select(string $query, MysteriousParser $parser = null, $bool $encode = true)
-´´´
+```
+QueryResult|string select(string $query, MysteriousParser $parser = null, $bool $encode = true)
+```
 * **row parser** - Defined how the data is stored in the result property of the QueryResult object.
 * **encode** - A Boolean flag when enabled returns a JSON string otherwise the QueryResult object.
 
@@ -158,8 +158,8 @@ Now selecting without a parser the data will be stored as the default return val
 ### Selecting All data from a table.
 Urabe implements another method called _select_all_ 
 ```
-select_all(string $table_name, MysteriousParser $parser = null, bool $encode )`
-``` 
+QueryResult|string select_all(string $table_name, MysteriousParser $parser = null, bool $encode )
+```
 This method simplifies the Urabe _select_ method, allowing to receive a table name instead of a SQL query to construct the following query.
 ```
 SELECT * FROM <table_name>
@@ -175,6 +175,46 @@ $result = $connector->select_all("USERS");
 
 ### Other selection modes
 The following methods don't need a parser and are used when information of one column is needed.
-#### Selecting first value from one column
+#### Selecting the first value from one column
+You can select the first value from the first selected column using the Urabe method _select_one_, this method has one optional parameter that returns a default value when no results can be retrieve by the query.
+```
+string select_one(string $query, string $default_val = "")
+```
+**Example**: To select the first found user name
+```
+$kanojo = new KanojoX();
+$connector = new Urabe($kanojo);
+$query = "SELECT U_NAME FROM USERS";
+$result = $connector->select_one("$query","Empty");
+echo $result;
+```
 
- 
+**The printed result will be**
+```
+Mike
+```
+**If the table had not had any users the printed result will be**
+```
+Empty
+```
+#### Selecting all values stored from one column
+You can select all values from the first selected column using the Urabe method _select_items_. The result value is retrieve directly from the fetch.
+```
+mixed[] select_items(string $query)
+```
+**Example**: To select all user names
+```
+$kanojo = new KanojoX();
+$connector = new Urabe($kanojo);
+$query = "SELECT U_NAME FROM USERS";
+$result = $connector->select_one("$query","Empty");
+```
+**The result content will be**
+```
+array(3)=>{"Mike", "Jhon", "Angela"}
+```
+#### Selecting the schema table names
+To select all table names Urabe has the method _select_table_names_ that retrieves the database table names on an array of strings.
+```
+string[] select_table_names();
+```
