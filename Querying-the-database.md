@@ -1,10 +1,10 @@
-# [Urabe Class](https://github.com/ANamelessWolf/urabe-oracle/blob/master/Urabe.php)
+# [Urabe Class](https://github.com/ANamelessWolf/urabe-oracle/blob/master/urabe/Urabe.php)
 This class works as SQL query wrapper, this class needs a connection Object([Kanojo](https://github.com/ANamelessWolf/urabe-oracle/wiki/Connect-to-Oracle)) to initialize.
 ```
 $kanojo = new KanojoX();
 $connector = new Urabe($kanojo);
 ```
-## [Field Definition Class](https://github.com/ANamelessWolf/urabe-oracle/blob/master/FieldDefinition.php)
+## [Field Definition Class](https://github.com/ANamelessWolf/urabe-oracle/blob/master/urabe/FieldDefinition.php)
 This class is specifies a database field column. A field definition must declare a column name `FieldDefinition->$field_name` and a column data type `FieldDefinition->$data_type`. 
 
 The data type is specified on the Oracle documentation [[1](https://docs.oracle.com/cd/B28359_01/server.111/b28318/datatype.htm)].
@@ -15,7 +15,7 @@ $field = new FieldDefinition("ID", "LONG");
 ```
 This class is needed by the Mysterious Parser.
 
-## [Mysterious Parser Class](https://github.com/ANamelessWolf/urabe-oracle/blob/master/MysteriousParser.php)
+## [Mysterious Parser Class](https://github.com/ANamelessWolf/urabe-oracle/blob/master/urabe/MysteriousParser.php)
 This class is used to specify how selected row is parsed from the database. The parser is called at the moment the data is fetched from the query result. 
 
 To initialize a new parser, it can be done passing an array of `FieldDefinition[]` or calling the static method
@@ -84,7 +84,7 @@ The Urabe select method, has to optional parameters:
 * **row parser** - Defined how the data is stored in the result property of the QueryResult object.
 * **encode** - A Boolean flag when enabled returns a JSON string otherwise the QueryResult object.
 
-### [Query Result Class](https://github.com/ANamelessWolf/urabe-oracle/blob/master/QueryResult.php)
+### [Query Result Class](https://github.com/ANamelessWolf/urabe-oracle/blob/master/urabe/QueryResult.php)
 The query result JSON object is defined as follow.
 ```
 {
