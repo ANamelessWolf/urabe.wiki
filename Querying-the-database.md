@@ -80,7 +80,9 @@ The Urabe class implements a group of SQL Statements that returns a `QueryResult
 * **error** - An error message that occurred during the query execution.
 
 The Urabe select method, has to optional parameters:
-
+´´´
+select(string $query, MysteriousParser $parser = null, $bool $encode = true)
+´´´
 * **row parser** - Defined how the data is stored in the result property of the QueryResult object.
 * **encode** - A Boolean flag when enabled returns a JSON string otherwise the QueryResult object.
 
@@ -94,8 +96,17 @@ The query result JSON object is defined as follow.
   "error": <null or string message>
 }
 ```
-**Example**: The result from selecting all users from the USERS table using a Mysterious Parser is: 
-_Lets say the table has two users_.
+**Example**: 
+
+**Users table definition**
+
+![USERS Table](https://github.com/ANamelessWolf/urabe-oracle/blob/master/testing/img/user_table.PNG)
+
+**Users table content**
+
+![USERS Table Content](https://github.com/ANamelessWolf/urabe-oracle/blob/master/testing/img/user_table_data.PNG)
+
+Let select all users from the table USERS using a Mysterious Parser, for this example _Lets say the table has only two users_.
 
 **The parser definition**
 ```
@@ -103,7 +114,7 @@ _Lets say the table has two users_.
   "fields": [
     {
       "field_name": "ID",
-      "data_type": "LONG"
+      "data_type": "INTEGER"
     },
     {
       "field_name": "U_NAME",
@@ -130,7 +141,7 @@ _Lets say the table has two users_.
   "error": null
 }
 ```
-Now selecting without a parser the data stored is saved with the return value taken directly from the function [oci_fetch_all()](http://php.net/manual/en/function.oci-fetch-all.php). The result will be an array inside an array.
+Now selecting without a parser the data will be stored as the default return value of the function [oci_fetch_all()](http://php.net/manual/en/function.oci-fetch-all.php). The function _oci_fetch_all_ returns the result as a double array. The first array uses the column name as index, the second array uses a number index.
 
 **The encoded result without a parser**
 ```
@@ -144,3 +155,26 @@ Now selecting without a parser the data stored is saved with the return value ta
   "error": null
 }
 ```
+### Selecting All data from a table.
+Urabe implements another method called _select_all_ 
+```
+select_all(string $table_name, MysteriousParser $parser = null, bool $encode )`
+``` 
+This method simplifies the Urabe _select_ method, allowing to receive a table name instead of a SQL query to construct the following query.
+```
+SELECT * FROM <table_name>
+```
+Once the table name is received the _select_all_ method calls the _select_ method using the constructed query as initial parameter.
+
+**Example**: To select all users
+```
+$kanojo = new KanojoX();
+$connector = new Urabe($kanojo);
+$result = $connector->select_all("USERS");
+```
+
+### Other selection modes
+The following methods don't need a parser and are used when information of one column is needed.
+#### Selecting first value from one column
+
+ 
