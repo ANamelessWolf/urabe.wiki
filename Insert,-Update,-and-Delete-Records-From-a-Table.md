@@ -20,6 +20,7 @@ $fields_def = array("U_NAME", "U_PASS");
 $fields_data = array("Jen", "2018abc");
 $result = $connector->insert("USERS", $fields_def, $fields_data);
 echo $result;
+$connector->close();
 ```
 *The printed result will be*
 ```
@@ -44,6 +45,7 @@ $fields_def = array("U_NAME", "U_PASS");
 $fields_data = array(array("Jen", "2018abc"), array("Jack", "2349hg"));
 $result = $connector->insert_bulk("USERS", $fields_def, $fields_data);
 echo $result;
+$connector->close();
 ```
 *The printed result will be*
 ```
@@ -69,6 +71,7 @@ $fields_data = array("newPassword");
 $condition = "ID = 1";
 $result = $connector->update("USERS", $fields_def, $fields_data, $condition);
 echo $result;
+$connector->close();
 ```
 *The printed result will be*
 ```
@@ -92,6 +95,7 @@ $kanojo = new KanojoX();
 $connector = new Urabe($kanojo);
 $result = $connector->update_by_field("USERS", $fields_def, $fields_data, "ID", 1);
 echo $result;
+$connector->close();
 ```
 *The printed result will be*
 ```
@@ -115,6 +119,7 @@ $connector = new Urabe($kanojo);
 $condition = "ID = 1";
 $result = $connector->delete("USERS", $condition);
 echo $result;
+$connector->close();
 ```
 *The printed result will be*
 ```
@@ -139,6 +144,7 @@ $connector = new Urabe($kanojo);
 $condition = "ID = 1";
 $result = $connector->delete_by_field("USERS", "ID", 1);
 echo $result;
+$connector->close();
 ```
 *The printed result will be*
 ```
@@ -159,4 +165,5 @@ QueryResult|String query(string $query, bool $encode = true);
 $kanojo = new KanojoX();
 $connector = new Urabe($kanojo);
 $result = $connector->query("UPDATE USERS SET U_PASS = 'newPassword' WHERE ID = 1");
+$connector->close();
 ```
