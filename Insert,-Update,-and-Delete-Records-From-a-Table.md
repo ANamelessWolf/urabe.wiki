@@ -80,19 +80,17 @@ echo $result;
 }
 ```
 ## Updates via field condition
-Update a record defining a condition where a field must be equals to a value. The function instead of using a SQL statement condition, it receives a field name and the value to be equal.
+Update a record defining a condition where a field must be equals to a value. This method instead of using a SQL statement condition, it receives a field name and the value to be equal.
 ```
 QueryResult|String update_by_field(string $table_name, string[] $fields, mixed[] $values, string $field_name, mixed value, bool $encode = true)
 ```
 This method is a wrapped version of the `update` method.
-```
+
 **Example**: Updating a user password by id
 ```
 $kanojo = new KanojoX();
 $connector = new Urabe($kanojo);
-$fields_def = array("U_PASS");
-$fields_data = array("newPassword");
-$condition = "ID = 1";$result = $connector->update_by_field("USERS", $fields_def, $fields_data, "ID", 1);
+$result = $connector->update_by_field("USERS", $fields_def, $fields_data, "ID", 1);
 echo $result;
 ```
 *The printed result will be*
@@ -105,3 +103,60 @@ echo $result;
 }
 ```
 # Deleting Records from a Table
+To delete a record Urabe needs a table name and a condition to limit the number of records to delete. The condition must define a SQL Statement that returns a boolean value in a string format. Also an optional parameter is given to define the output, the result is returned as a QueryResult object or as encoded JSON string.
+The Urabe delete method 
+```
+QueryResult|String delete(string $table_name,string $condition, bool $encode = true)
+```
+**Example**: Delete a user password by id
+```
+$kanojo = new KanojoX();
+$connector = new Urabe($kanojo);
+$condition = "ID = 1";
+$result = $connector->delete("USERS", $condition);
+echo $result;
+```
+*The printed result will be*
+```
+{
+  "result": [],
+  "query_result": true,
+  "query": "DELETE FROM USERS WHERE ID = 1",
+  "error": null
+}
+```
+## Deletes via field condition
+Deletes a record defining a condition where a field must be equals to a value. This method instead of using a SQL statement condition, it receives a field name and the value to be equal.
+```
+QueryResult|String delete_by_field(string $table_name, string $field_name, mixed value, bool $encode = true)
+```
+This method is a wrapped version of the `delete` method.
+
+**Example**: Updating a user password by id
+```
+$kanojo = new KanojoX();
+$connector = new Urabe($kanojo);
+$condition = "ID = 1";
+$result = $connector->delete_by_field("USERS", "ID", 1);
+echo $result;
+```
+*The printed result will be*
+```
+{
+  "result": [],
+  "query_result": true,
+  "query": "DELETE FROM USERS WHERE ID = 1",
+  "error": null
+}
+```
+# Running any query
+To run any SQL Statement Urabe uses the method `query`, that receives the statement as string and an optional parameter to define the output, the result is returned as a QueryResult object or as encoded JSON string.
+```
+QueryResult|String query(string $query, bool $encode = true);
+```
+**Example**: Updating a user password by id using the query method
+```
+$kanojo = new KanojoX();
+$connector = new Urabe($kanojo);
+$result = $connector->query("UPDATE USERS SET U_PASS = 'newPassword' WHERE ID = 1");
+```
