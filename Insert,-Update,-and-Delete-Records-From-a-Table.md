@@ -30,7 +30,7 @@ echo $result;
   "error": null
 }
 ```
-## Inserting one record
+## Inserting more than one record
 To insert more than one record you can use `insert_bulk` method that receives the table name, an array that define the list of field names to put the data in, and the records as a double array, each record size must match the field array size. This function also has an optional parameter that defines the type of output, the result is returned as a QueryResult object or as encoded JSON string.
 The Urabe insert_bulk method 
 ```
