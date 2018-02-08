@@ -71,6 +71,12 @@ It is also possible to create an array of FieldDefinition from a database table 
 $kanojo = new KanojoX();
 $connector = new Urabe($kanojo);
 $fields = $connector->get_table_definition("USERS");
+$connector->close();
+```
+## Closing the database
+To close the database after running all queries, Urabe must call the method close.
+```
+void close();
 ```
 ## Selecting data
 The Urabe class implements a group of SQL Statements that returns a `QueryResult` object. The query result object is composed by the following properties:
@@ -171,6 +177,7 @@ Once the table name is received the _select_all_ method calls the _select_ metho
 $kanojo = new KanojoX();
 $connector = new Urabe($kanojo);
 $result = $connector->select_all("USERS");
+$connector->close();
 ```
 
 ### Other selection modes
@@ -186,6 +193,7 @@ $kanojo = new KanojoX();
 $connector = new Urabe($kanojo);
 $query = "SELECT U_NAME FROM USERS";
 $result = $connector->select_one("$query","Empty");
+$connector->close();
 echo $result;
 ```
 
@@ -208,6 +216,7 @@ $kanojo = new KanojoX();
 $connector = new Urabe($kanojo);
 $query = "SELECT U_NAME FROM USERS";
 $result = $connector->select_one("$query","Empty");
+$connector->close();
 ```
 **The result content will be**
 ```
