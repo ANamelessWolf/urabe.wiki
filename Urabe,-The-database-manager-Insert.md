@@ -9,17 +9,18 @@ This class is constructed using a `KanojoX` class, previously initialized as des
 For the following examples will be using a table named _USERS_ defined as follows:
 
 ![User table](https://raw.githubusercontent.com/ANamelessWolf/urabe/master/testing/img/user_table.PNG)
+
 The default selection that returns a web service response is called using the `Urabe::select`, this method execute an SQL selection query and parse the data as defined in the given parser, if no parser is specified it uses the parser defined in the `KanojoX::parser`, once data is selected this method returns a web service response as `UrabeResponse`.
 
 ```php
 function select($sql, $variables = null, $row_parser = null);
 ```
-|Parameters|||
-|--|--|--|--|
-|Name|Data type|Description|
-|`$sql`|**string**|The SQL statement|
-|`$variables `|**string[]**|The colon-prefixed bind variables placeholder values used in the statement in order.|
-|`$row_parser `|**MysteriousParser**|The way the rows are fetched via a parser callback.|
+
+| Name | Data type | Description |
+| - | - | - |
+| `$sql` | **string** | The SQL statement |
+| `$variables` | **string[]** | The colon-prefixed bind variables placeholder values used in the statement in order. |
+| `$row_parser` | **MysteriousParser** |The way the rows are fetched via a parser callback.|
 
 **Warnings:** An Exception is thrown if this method is called when a not connected to the database or if the SQL statement has invalid sintax
 
