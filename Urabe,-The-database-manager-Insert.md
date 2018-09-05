@@ -1,8 +1,29 @@
 # Introduction
-This section will teach how to insert, update, and delete records from a table using the Urabe class.
-For the following examples will be using a table named USERS defined as follows:
+This section descries how to use the database manager to execute SQL statements. The class `Urabe` is initialized using a `KanojoX` connector. `Urabe` database manager is oriented to a web service application and most of the functions returns a web service response. The class allows to select, insert, update, delete or execute whatever SQL statement that can be run using the `execute()` function.
 
-![USERS Table](https://github.com/ANamelessWolf/urabe-oracle/blob/master/testing/img/user_table.PNG)
+## Initializing the database connector
+This class is constructed using a `KanojoX` class, previously initialized as described in the KanojoX section this API supports the functionality to ORACLE, MYSQL and PG. Once this class is constructed an access to the database connector is saved in the property `Urabe::connector`.
+
+## Selecting data from the database
+
+For the following examples will be using a table named _USERS_ defined as follows:
+
+![User table](https://raw.githubusercontent.com/ANamelessWolf/urabe/master/testing/img/user_table.PNG)
+The default selection that returns a web service response is called using the `Urabe::select`, this method execute an SQL selection query and parse the data as defined in the given parser, if no parser is specified it uses the parser defined in the `KanojoX::parser`, once data is selected this method returns a web service response as `UrabeResponse`.
+
+```php
+function select($sql, $variables = null, $row_parser = null);
+```
+|Parameters|||
+|--|--|--|--|
+|Name|Data type|Description|
+|`$sql`|**string**|The SQL statement|
+|`$variables `|**string[]**|The colon-prefixed bind variables placeholder values used in the statement in order.|
+|`$row_parser `|**MysteriousParser**|The way the rows are fetched via a parser callback.|
+
+**Warnings:** An Exception is thrown if this method is called when a not connected to the database or if the SQL statement has invalid sintax
+
+
 
 # Inserting Records into a Table
 ## Inserting one record
