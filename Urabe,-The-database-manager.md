@@ -5,12 +5,19 @@ This section descries how to use the database manager to execute SQL statements.
 ## Initializing the database connector
 This class is constructed using a `KanojoX` class, previously initialized as described in the KanojoX section this API supports the functionality to ORACLE, MYSQL and PG. Once this class is constructed an access to the database connector is saved in the property `Urabe::connector`.
 
+## Content
+
+1. [Select](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager#selecting-data-from-the-database)
+	1. [select()](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager#selecting-data-from-the-database)
+	2. [select_one()](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager#select_one)
+	3. [select_items()](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager#select_items)
+
 ## Selecting data from the database
 
 For the following examples will be using a table named _USERS_ defined as follows:
 
 ![User table](https://raw.githubusercontent.com/ANamelessWolf/urabe/master/testing/img/user_table.PNG)
-[Ignoring overview](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager#select)
+
 ### select()
 
 The default selection for the `Urabe` database manager that returns the selection as a web service response. This method is called via `Urabe->select`, this method execute an SQL selection query and parse the data as defined in the given parser, if no parser is specified it uses the parser defined in the `KanojoX::parser`. The web service response is of type `UrabeResponse`.
