@@ -1,1 +1,0 @@
-Urabe DB Manager selection
