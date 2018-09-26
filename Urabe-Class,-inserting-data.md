@@ -4,11 +4,12 @@ This section describe `Urabe` Class description when data is inserted into the d
 
 ![User table](https://raw.githubusercontent.com/ANamelessWolf/urabe/master/testing/img/user_table.PNG)
 `Urabe` has two main methods to simplify the data insertion, one execute a simple insert an the other inserts multiple records in one query.
+
 ## Content
 
-- [insert](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager-Insert#select)
-- [insert_bulk](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager-Insert#select-all)
-- [schemas](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager-Insert#select-one)
+- [insert](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-inserting-data#inserting-one-record)
+- [insert_bulk](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-inserting-data#inserting-multiple-records)
+- [schemas](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-inserting-data#schemas)
 
 ## Inserting one record
 
