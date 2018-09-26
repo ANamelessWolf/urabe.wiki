@@ -7,7 +7,7 @@ This section describe `Urabe` Class description when selecting data, for the fol
 
 - [select](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-selecting-data#select)
 - [select_all](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-selecting-data#select_all)
-- [select_one](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager-Insert#select-one)
+- [select_one](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-selecting-data#select_one)
 - [select_items](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-selecting-data#select_items)
 
 ## select()
