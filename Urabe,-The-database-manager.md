@@ -16,6 +16,10 @@ public function __construct($connector);
 | - | - | - |
 | **`$connector`** | **KanojoX** | The previously initialize `KanojoX` connector. |
 
+**Warnings:** An Exception is thrown if `KanojoX` is not connected or not initialized.
+
+**Example:** Initializing a new instance of Urabe Class
+
 ```php
 //1: Creates a Kanojo Object used to connect to ORACLE
 $kanojo = new ORACLEKanojoX();
@@ -25,6 +29,8 @@ $urabe = new Urabe($kanojo);
 ```
 
 ## Content
+
+The content of the class is divided in the following links click any topic for details.
 
 1. [Selecting data from the database](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-selecting-data)
 2. [Getting the table definition](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-table-definition)
