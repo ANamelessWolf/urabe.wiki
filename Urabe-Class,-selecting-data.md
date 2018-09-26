@@ -1,17 +1,16 @@
-# Content
+# Selecting data from the database
 
-1. [Select](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager#selecting-data-from-the-database)
-	1. [select()](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager#selecting-data-from-the-database)
-	2. [select_one()](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager#select_one)
-	3. [select_items()](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager#select_items)
-
-## Selecting data from the database
-
-For the following examples will be using a table named _USERS_ defined as follows:
+This section describe `Urabe` Class description when selecting data, for the following examples will be using a table named _USERS_ defined as :
 
 ![User table](https://raw.githubusercontent.com/ANamelessWolf/urabe/master/testing/img/user_table.PNG)
+## Content
 
-### select()
+- [select](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager-Insert#select)
+- [select_all](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager-Insert#select-all)
+- [select_one](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager-Insert#select-one)
+- [select_items](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager-Insert#select-items)
+
+## select()
 
 The default selection for the `Urabe` database manager that returns the selection as a web service response. This method is called via `Urabe->select`, this method execute an SQL selection query and parse the data as defined in the given parser, if no parser is specified it uses the parser defined in the `KanojoX::parser`. The web service response is of type `UrabeResponse`.
 
@@ -19,7 +18,7 @@ The default selection for the `Urabe` database manager that returns the selectio
 UrabeResponse function select($sql, $variables = null, $row_parser = null);
 ```
 
-#### select() function description:
+### select() function description:
 
 | Name | Data type | Description |
 | - | - | - |
@@ -61,8 +60,41 @@ The encoded response.
   "query": "SELECT * FROM testing.users"
 }
 ```
+## select_all()
 
-### select_one()
+An alias of select function, execute `select()` with the following parameters.
+
+| Name | value |
+| - | - | 
+| **`$sql`** | `sprintf('SELECT  *  FROM %s', $table_name)` |
+| _`$variables`_ | null |
+| _`$row_parser`_ | `$row_parser`|
+
+```php
+UrabeResponse function select_all($table_name, $row_parser = null);
+```
+
+### select_all() function description:
+
+| Name | Data type | Description |
+| - | - | - |
+| **`$table_name`** | **string** | The name of the table  |
+| _`$row_parser`_ | **MysteriousParser** |The way the rows are fetched via a parser callback.|
+
+
+**Warnings:** An Exception is thrown if this method is called when no connection to the database is available or if the SQL statement is invalid.
+
+**Example:** Select all users from the table user
+
+```php
+//$kanojo variable has been initialized correctly
+$urabe = new Urabe($kanojo);
+$result = $urabe->select_all("testing.users");
+echo json_encode($result);
+```
+**return:** The same result as the `select()` function.
+
+## select_one()
 
 As the name suggest returns one value a simple string taken the first value found on the first row and firs column, If no values are selected a default value is returned.
 
@@ -70,7 +102,7 @@ As the name suggest returns one value a simple string taken the first value foun
 string function select_one($sql, $variables = null, $default_val = null);
 ```
 
-#### select_one() function description:
+### select_one()  function description:
 
 | Name | Data type | Description |
 | - | - | - |
@@ -95,14 +127,15 @@ The output result:
 ```
 2
 ```
-### select_items()
+## select_items()
 
 From a SQL selection query this methods returns the values taken from the first selected column. The values are returned in an array with no associative key.
 
 ```php
 string function select_items($sql, $variables = null);
 ```
-#### select_items()  function description:
+
+### select_items()  function description:
 
 | Name | Data type | Description |
 | - | - | - |
@@ -119,6 +152,7 @@ $urabe = new Urabe($kanojo);
 $result = $urabe->select_items("SELECT u_name FROM testing.users");
 var_dump ($result);
 ```
+
 **return:**  The selected value as an array.
 
 The output result:
@@ -131,4 +165,3 @@ array(2) {
   string(5) "user2"
 }
 ```
-
