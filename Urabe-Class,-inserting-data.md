@@ -3,6 +3,7 @@
 This section describe `Urabe` Class description when data is inserted into the database, for the following examples will be using a table named _USERS_ defined as :
 
 ![User table](https://raw.githubusercontent.com/ANamelessWolf/urabe/master/testing/img/user_table.PNG)
+
 `Urabe` has two main methods to simplify the data insertion, one execute a simple insert an the other inserts multiple records in one query.
 
 ## Content
