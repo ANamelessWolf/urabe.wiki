@@ -108,7 +108,7 @@ UrabeResponse function  insert_bulk($table_name,  $columns,  $values);
 | Name | Data type | Description |
 | - | - | - |
 | **`$table_name`** | **string** | The table name |
-| **`$values`** | **string[]** | The table column names as an array of strings |
+| **`$columns`** | **string[]** | The table column names as an array of strings |
 | **`$values`** | **object[]** | The values to insert as key value pair array. |
 
 **Warnings:** An Exception is thrown if this method is called when no connection to the database is available or if the SQL statement is invalid.
