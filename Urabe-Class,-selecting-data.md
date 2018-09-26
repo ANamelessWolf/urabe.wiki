@@ -5,10 +5,10 @@ This section describe `Urabe` Class description when selecting data, for the fol
 ![User table](https://raw.githubusercontent.com/ANamelessWolf/urabe/master/testing/img/user_table.PNG)
 ## Content
 
-- [select](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager-Insert#select)
-- [select_all](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager-Insert#select-all)
+- [select](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-selecting-data#select)
+- [select_all](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-selecting-data#select_all)
 - [select_one](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager-Insert#select-one)
-- [select_items](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager-Insert#select-items)
+- [select_items](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-selecting-data#select_items)
 
 ## select()
 
