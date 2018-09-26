@@ -1,59 +1,227 @@
-## Inserting data into the database
+# Inserting data into the database
 
-For the following examples, we'll continue using the table named _USERS_:
+This section describe `Urabe` Class description when data is inserted into the database, for the following examples will be using a table named _USERS_ defined as :
 
 ![User table](https://raw.githubusercontent.com/ANamelessWolf/urabe/master/testing/img/user_table.PNG)
-`Urabe` has two main methods to simplify the data insertion, one execute a simple insert an the other multiple insert in one query.
+`Urabe` has two main methods to simplify the data insertion, one execute a simple insert an the other inserts multiple records in one query.
+## Content
+
+- [insert](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager-Insert#select)
+- [insert_bulk](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager-Insert#select-all)
+- [schemas](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager-Insert#select-one)
 
 ## Inserting one record
 
-To add one record to a table using the `Urabe` instead of using a SQL Statement, you could call the function only two arrays, the first array must be the list to define which fields to put the data in, and the second array must contain the data itself.
-And optional parameter is given to define the output, the result is returned as a QueryResult object or as encoded JSON string.
-The Urabe insert method 
-```
-QueryResult|String insert(string $table_name, string[] $fields, mixed[] $values, bool $encode = true)
-```
-**Example**: Inserting a new user to the table.
-```
-$kanojo = new KanojoX();
-$connector = new Urabe($kanojo);
-$fields_def = array("U_NAME", "U_PASS");
-$fields_data = array("Jen", "2018abc");
-$result = $connector->insert("USERS", $fields_def, $fields_data);
-echo $result;
-$connector->close();
-```
-*The printed result will be*
-```
+To add a single record into a given table using `Urabe`, we don't need to write the SQL Statement, instead we call a function, that receives the name of the table and the values defined as an object.
+
+The values object schema is describe in the [schema section], for inserting a new user we'll need to pass the following object. 
+
+```json
 {
-  "result": [],
-  "query_result": true,
-  "query": "INSERT INTO USERS("U_NAME", "U_PASS") VALUES ('Jen', '2018abc')",
-  "error": null
+  "U_NAME": "Mike",
+  "U_PASS": "pass123"
 }
 ```
-## Inserting more than one record
-To insert more than one record you can use `insert_bulk` method that receives the table name, an array that define the list of field names to put the data in, and the records as a double array, each record size must match the field array size. This function also has an optional parameter that defines the type of output, the result is returned as a QueryResult object or as encoded JSON string.
-The Urabe insert_bulk method 
+
+**Note:** The object is decoded using the PHP method `json_decode`. 
+
+```php
+UrabeResponse public function insert($table_name, $values);
 ```
-QueryResult|String insert_bulk(string $table_name, string[] $fields, mixed[][] $values, bool $encode = true)
+
+### insert() function description:
+
+| Name | Data type | Description |
+| - | - | - |
+| **`$table_name`** | **string** | The table name |
+| **`$values`** | **object** | The values to insert as key value pair array. |
+
+**Warnings:** An Exception is thrown if this method is called when no connection to the database is available or if the SQL statement is invalid.
+
+**Example:** Insert a new user to the table.
+
+```php
+//$kanojo variable has been initialized correctly
+$urabe = new Urabe($kanojo);
+$user = $body->insert_values;
+$result = $urabe->insert("USERS",$user);
+echo json_encode($result);
 ```
-**Example**: Inserting two users to the table.
-```
-$kanojo = new KanojoX();
-$connector = new Urabe($kanojo);
-$fields_def = array("U_NAME", "U_PASS");
-$fields_data = array(array("Jen", "2018abc"), array("Jack", "2349hg"));
-$result = $connector->insert_bulk("USERS", $fields_def, $fields_data);
-echo $result;
-$connector->close();
-```
-*The printed result will be*
-```
+
+**return:** The web service response as an encoding _Sting_ of `UrabeResponse` object. You can override the response message via `UrabeResponse->message` before encoding. 
+
+The encoded response is:
+
+```json
 {
+  "succeed": true,
+  "affected_rows": 1,
   "result": [],
-  "query_result": true,
-  "query": "INSERT INTO USERS(U_NAME,U_PASS) SELECT 'Jen','2349hg' FROM DUAL UNION ALL SELECT 'Jack','2018abc' FROM  DUAL",
-  "error": null
+  "error": null,
+  "query": {
+    "sql": "INSERT INTO testing.users (u_name, u_pass) VALUES ($1, $2)",
+    "parameters": [
+      "Mike",
+      "pass123"
+    ]
+  }
+}
+```
+## Inserting multiple records
+
+To insert more than one record you can use `insert_bulk` method that receives the table name, the column names as an array of strings and the insert values as an array of objects.
+
+The columns
+
+```json
+[
+  "U_NAME",
+  "U_PASS"
+]
+```
+
+The insert values
+
+```json
+[
+  {
+    "U_NAME": "Mike",
+    "U_PASS": "pass123"
+  },
+  {
+    "U_NAME": "nameless",
+    "U_PASS": "pass123"
+  }
+]
+```
+
+**Note:** The object is decoded using the PHP method `json_decode`. 
+
+```php
+UrabeResponse function  insert_bulk($table_name,  $columns,  $values);
+```
+
+### insert_bulk() function description:
+
+| Name | Data type | Description |
+| - | - | - |
+| **`$table_name`** | **string** | The table name |
+| **`$values`** | **string[]** | The table column names as an array of strings |
+| **`$values`** | **object[]** | The values to insert as key value pair array. |
+
+**Warnings:** An Exception is thrown if this method is called when no connection to the database is available or if the SQL statement is invalid.
+
+**Example:** Insert a two users into the table.
+
+```php
+//$kanojo variable has been initialized correctly
+$urabe = new Urabe($kanojo);
+$columns = array("U_NAME", "U_PASS");
+$users = $body->insert_values;
+$result = $urabe->insert_bulk("USERS", $users);
+echo json_encode($result);
+```
+
+**return:** The web service response as an encoding _Sting_ of `UrabeResponse` object. You can override the response message via `UrabeResponse->message` before encoding. 
+
+The encoded response is:
+
+```json
+{
+  "succeed": true,
+  "affected_rows": 2,
+  "result": [],
+  "error": null,
+  "query": {
+    "sql": "INSERT INTO testing.users (u_name, u_pass) VALUES ($1, $2), ($3, $4)",
+    "parameters": [
+      "Mike",
+      "pass123",
+      "nameless",
+      "pass123"
+    ]
+  }
+}
+```
+
+## Schemas
+
+The following schemas are used when inserting data, using the `Urabe Class`
+
+### Table record schema
+
+```json
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "#/table-record-schema.json",
+  "type": "object",
+  "title": "A table record",
+  "description": "The definition of a table record, pairing column name with its value",
+  "patternProperties": {
+    "^[a-zA-Z_$0-9]+": {
+      "type": [
+        "integer",
+        "number",
+        "string",
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "examples": [
+    {
+      "U_NAME": "Mike",
+      "U_PASS": "pass123"
+    },
+    {
+      "id": 2,
+      "user_name": "Mike",
+      "registration_date": null
+    }
+  ]
+}
+```
+
+### Column names schema
+
+```json
+{
+  "$id": "#/columns-schema.json",
+  "type": "array",
+  "title": "The column names",
+  "description": "The name of the columns",
+  "items": {
+    "$id": "#/properties/columns/items",
+    "type": "string",
+    "title": "Column name",
+    "examples": [
+      "id",
+      "user_name",
+      "registration_date"
+    ],
+    "pattern": "^[a-zA-Z_$0-9]"
+  },
+  "minItems": 1,
+  "uniqueItems": true
+}
+```
+
+### Table records schema
+
+```json
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "#/table-records-schema.json",
+  "type": "array",
+  "title": "A collection of table records",
+  "description": "Define more than one table record",
+  "items": {
+    "$id": "#/properties/items/table-record",
+    "type": "object",
+    "title": "A table record",
+    "description": "The definition of a table record, pairing column name with its value",
+    "$ref": "#/table-record-schema.json"
+  },
+  "minItems": 1
 }
 ```
