@@ -8,4 +8,4 @@
 
 ## Settings
 
-- PHP ini
+- [PHP ini](https://github.com/ANamelessWolf/urabe/wiki/Php-ini-consideration)
