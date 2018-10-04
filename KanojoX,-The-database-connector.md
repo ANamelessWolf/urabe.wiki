@@ -36,7 +36,7 @@ void public function init($body_json);
 
 The content of the class is divided in the following links click any topic for details.
 
-1. [Database basic functionality](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-selecting-data)
+1. [Database basic functionality](https://github.com/ANamelessWolf/urabe/wiki/KanojoX-Class,-database-functionality)
 2. [Result parser](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-table-definition)
 3. [Database model mapper]
 4. [Error and Exception Handling]
