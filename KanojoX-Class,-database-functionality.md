@@ -4,12 +4,12 @@
 
 ## Content
 
-- [connect](https://github.com/ANamelessWolf/urabe/wiki/_new#connect)
-- [close](https://github.com/ANamelessWolf/urabe/wiki/_new#close)
-- [free_result](https://github.com/ANamelessWolf/urabe/wiki/_new#free_result)
-- [execute](https://github.com/ANamelessWolf/urabe/wiki/_new#execute)
-- [fetch_assoc](https://github.com/ANamelessWolf/urabe/wiki/_new#fetch_assoc)
-- [error](https://github.com/ANamelessWolf/urabe/wiki/_new#error)
+- [connect](https://github.com/ANamelessWolf/urabe/wiki/KanojoX-Class,-database-functionality#connect)
+- [close](https://github.com/ANamelessWolf/urabe/wiki/KanojoX-Class,-database-functionality#close)
+- [free_result](https://github.com/ANamelessWolf/urabe/wiki/KanojoX-Class,-database-functionality#free_result)
+- [execute](https://github.com/ANamelessWolf/urabe/wiki/KanojoX-Class,-database-functionality#execute)
+- [fetch_assoc](https://github.com/ANamelessWolf/urabe/wiki/KanojoX-Class,-database-functionality#fetch_assoc)
+- [error](https://github.com/ANamelessWolf/urabe/wiki/KanojoX-Class,-database-functionality#error)
 
 ## connect()
 
