@@ -1,6 +1,7 @@
 ## KanojoX DB Connector
 
 - [Fundamentals](https://github.com/ANamelessWolf/urabe/wiki/KanojoX,-The-database-connector)
+- [Functionality](https://github.com/ANamelessWolf/urabe/wiki/KanojoX-Class,-database-functionality)
 
 ## Urabe DB Manager
 
