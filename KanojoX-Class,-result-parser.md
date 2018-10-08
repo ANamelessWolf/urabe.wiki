@@ -36,8 +36,8 @@ This class defines a parser used in the associative fetch of some SQL selection 
 
 Lets call this parser methods
 
-- The Table definition method
-- The Special customization method
+- [The Table definition method](https://github.com/ANamelessWolf/urabe/wiki/KanojoX-Class,-result-parser#table-definition-method)
+- [The Special customization method](https://github.com/ANamelessWolf/urabe/wiki/KanojoX-Class,-result-parser#the-special-customization-method)
 
 Optional while parsing the column names can be renamed using  a column map array that defines the column name mapping. The mapped values are passed as a key value pair, where the key is the database column name and the value is the desired name.
 
