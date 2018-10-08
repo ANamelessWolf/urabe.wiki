@@ -3,7 +3,7 @@
 - [Fundamentals](https://github.com/ANamelessWolf/urabe/wiki/KanojoX,-The-database-connector)
 - [Functionality](https://github.com/ANamelessWolf/urabe/wiki/KanojoX-Class,-database-functionality)
 - [MysteriousParser](https://github.com/ANamelessWolf/urabe/wiki/KanojoX-Class,-result-parser)
-
+- [Model mapping](https://github.com/ANamelessWolf/urabe/wiki/KanojoX-Class,-model)
 ## Urabe DB Manager
 
 - [Table Definition](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-table-definition)
