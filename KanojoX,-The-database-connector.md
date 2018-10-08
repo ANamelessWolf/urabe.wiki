@@ -38,5 +38,5 @@ The content of the class is divided in the following links click any topic for d
 
 1. [Database basic functionality](https://github.com/ANamelessWolf/urabe/wiki/KanojoX-Class,-database-functionality)
 2. [Result parser](https://github.com/ANamelessWolf/urabe/wiki/KanojoX-Class,-result-parser)
-3. [Database model mapper]
+3. [Database model mapper](https://github.com/ANamelessWolf/urabe/wiki/KanojoX-Class,-model)
 4. [Error and Exception Handling]
