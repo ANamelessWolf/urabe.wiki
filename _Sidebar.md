@@ -4,6 +4,8 @@
 - [Functionality](https://github.com/ANamelessWolf/urabe/wiki/KanojoX-Class,-database-functionality)
 - [MysteriousParser](https://github.com/ANamelessWolf/urabe/wiki/KanojoX-Class,-result-parser)
 - [Model mapping](https://github.com/ANamelessWolf/urabe/wiki/KanojoX-Class,-model)
+- [Error & Exception handling](https://github.com/ANamelessWolf/urabe/wiki/KanojoX-Class,-error-and-exeception-handling)
+
 ## Urabe DB Manager
 
 - [Table Definition](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-table-definition)
