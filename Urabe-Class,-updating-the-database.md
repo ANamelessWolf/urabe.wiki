@@ -1,3 +1,4 @@
+
 # Updating the database
 
 This section describe `Urabe` Class functionality for updating data, for the following examples will be using a table named _USERS_ defined as follows:
@@ -15,7 +16,7 @@ This section describe `Urabe` Class functionality for updating data, for the fol
 
 To update some records into a given table using `Urabe`, we don't need to write the SQL Statement, instead we call the function `update`, that receives the name of the table and the values to update and a condition.
 
-The values to update are defined in the `Table Record Schema` schema described in the [schema section], for example if we want to update the user name we just need to pass the value associated with a key.
+The values to update are defined in the `Table Record Schema` schema described in the [schema section](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-updating-the-database#schemas), for example if we want to update the user name we just need to pass the value associated with a key.
 
 ```json
 {
