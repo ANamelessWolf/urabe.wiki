@@ -8,8 +8,8 @@ This section describe `Urabe` Class functionality for updating data, for the fol
 
 ## Content
 
-- [update](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-inserting-data#inserting-one-record)
-- [schemas](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-inserting-data#schemas)
+- [update](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-updating-the-database#updating)
+- [schemas](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-updating-the-database#schemas)
 
 ## Updating
 
