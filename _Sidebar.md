@@ -12,6 +12,7 @@
 - [Select](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager#selecting-data-from-the-database)
 - [Insert](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-inserting-data)
 - [Update](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-updating-the-database)
+- [Delete](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-deleting-data)
 
 ## Settings
 
