@@ -12,7 +12,7 @@ The content of the class is divided in the following links click any topic for d
 1. [Initializing](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-Introduction#initializing-the-database-connector)
 2. [Execute Query](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-Introduction#executing-a-query)
 3. [Table Definition](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-table-definition)
-4. [Select](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager#selecting-data-from-the-database)
+4. [Select](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-selecting-data#selecting-data-from-the-database)
 5. [Insert](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-inserting-data)
 6. [Update](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-updating-the-database)
 7. [Delete](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-deleting-data)
