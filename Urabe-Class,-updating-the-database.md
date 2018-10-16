@@ -67,7 +67,7 @@ The encoded response is:
 }
 ```
 
-### Update by field function description:
+### update_by_field() function description:
 
 `Urabe` has an alias function that calls the update condition, instead of passing the condition it receives a column name and a column value. The condition expects that the column value is equal to the given value.
 
