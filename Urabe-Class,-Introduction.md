@@ -1,7 +1,4 @@
-
 # Introduction
-
-  
 
 This section descries how to use the database manager to execute SQL statements. The class `Urabe` is initialized using a `KanojoX` connector. `Urabe` database manager is oriented to a web service application and the functions returns a web service response. The class allows to select, insert, update, delete or execute whatever SQL statement that can be run using the `Urabe->query()` function.
 
@@ -12,7 +9,7 @@ To explain the use of this class, a table USER will be used as an example.
 
 The content of the class is divided in the following links click any topic for details.
 
-1. [Initializing](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-Introduction#executing-a-query)
+1. [Initializing](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-Introduction#initializing-the-database-connector)
 2. [Execute Query](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-Introduction#executing-a-query)
 3. [Table Definition](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-table-definition)
 4. [Select](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager#selecting-data-from-the-database)
