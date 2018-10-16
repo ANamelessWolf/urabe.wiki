@@ -25,10 +25,10 @@ The values to update are defined in the `Table Record Schema` schema described i
 ```
 **Note:** The object is decoded using the PHP method `json_decode`.
 
-### udate() function description:
+### update() function description:
 
 ```php
-UrabeResponse public function udate($table_name,  $values,  $condition);
+UrabeResponse public function update($table_name,  $values,  $condition);
 ```
 
 | Name | Data type | Description |
