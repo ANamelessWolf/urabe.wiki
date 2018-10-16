@@ -10,7 +10,7 @@
 
 - [Introduction](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-Introduction)
 - [Table Definition](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-table-definition)
-- [Select](https://github.com/ANamelessWolf/urabe/wiki/Urabe,-The-database-manager#selecting-data-from-the-database)
+- [Select](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-selecting-data)
 - [Insert](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-inserting-data)
 - [Update](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-updating-the-database)
 - [Delete](https://github.com/ANamelessWolf/urabe/wiki/Urabe-Class,-deleting-data)
