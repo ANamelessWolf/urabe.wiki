@@ -20,8 +20,16 @@ The values object schema is describe in the [schema section], for inserting a ne
 
 ```json
 {
-  "U_NAME": "Mike",
-  "U_PASS": "pass123"
+  "insert_values": {
+    "columns": [
+      "u_name",
+      "u_pass"
+    ],
+    "values": {
+      "u_name": "addedUser",
+      "u_pass": "1234"
+    }
+  }
 }
 ```
 
@@ -73,28 +81,27 @@ The encoded response is:
 
 To insert more than one record you can use `insert_bulk` method that receives the table name, the column names as an array of strings and the insert values as an array of objects.
 
-The columns
+The request message
 
 ```json
-[
-  "U_NAME",
-  "U_PASS"
-]
-```
-
-The insert values
-
-```json
-[
-  {
-    "U_NAME": "Mike",
-    "U_PASS": "pass123"
-  },
-  {
-    "U_NAME": "nameless",
-    "U_PASS": "pass123"
+{
+  "insert_values": {
+    "columns": [
+      "u_name",
+      "u_pass"
+    ],
+    "values": [
+      {
+        "u_name": "bulkUser1",
+        "u_pass": "1234"
+      },
+      {
+        "u_name": "bulkUser2",
+        "u_pass": "1234"
+      }
+    ]
   }
-]
+}
 ```
 
 **Note:** The object is decoded using the PHP method `json_decode`. 
@@ -150,37 +157,75 @@ The encoded response is:
 
 The following schemas are used when inserting data, using the `Urabe Class`
 
-### Table record schema
+### Insert record schema
 
 ```json
 {
-  "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "#/table-record-schema.json",
-  "type": "object",
-  "title": "A table record",
-  "description": "The definition of a table record, pairing column name with its value",
-  "patternProperties": {
-    "^[a-zA-Z_$0-9]+": {
-      "type": [
-        "integer",
-        "number",
-        "string",
-        "boolean",
-        "null"
-      ]
-    }
-  },
-  "examples": [
-    {
-      "U_NAME": "Mike",
-      "U_PASS": "pass123"
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "#/insert-template.json",
+    "type": "object",
+    "title": "The insertion values and column names",
+    "description": "The column names with insertion values passed as a key value pair.",
+    "properties": {
+        "columns": {
+            "$id": "#/properties/columns",
+            "type": "array",
+            "title": "The column names",
+            "description": "The name of the columns used in the INSERT.",
+            "items": {
+                "$id": "#/properties/columns/items",
+                "type": "string",
+                "title": "Column name",
+                "examples": [
+                    "id",
+                    "user_name",
+                    "registration_date"
+                ],
+                "pattern": "^[a-zA-Z_$0-9]"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+        },
+        "values": {
+            "$id": "#/properties/values",
+            "type": "array",
+            "title": "The values to insert",
+            "description": "The values to insert defined by rows with column key paired value.",
+            "items": {
+                "$id": "#/properties/values/items",
+                "type": "object",
+                "title": "Column with paired value",
+                "patternProperties": {
+                    "^[a-zA-Z_$0-9]+": {
+                        "type": [
+                            "integer",
+                            "number",
+                            "string",
+                            "boolean",
+                            "null"
+                        ]
+                    }
+                },
+                "examples": [
+                    {
+                        "id": 1,
+                        "user_name": "Mike",
+                        "registration_date": "12-2018"
+                    },
+                    {
+                        "id": 2,
+                        "user_name": "Mike Second",
+                        "registration_date": "11-2018"
+                    }
+                ],
+                "minItems": 1
+            }
+        }
     },
-    {
-      "id": 2,
-      "user_name": "Mike",
-      "registration_date": null
-    }
-  ]
+    "required": [
+        "columns",
+        "values"
+    ]
 }
 ```
 
@@ -188,23 +233,24 @@ The following schemas are used when inserting data, using the `Urabe Class`
 
 ```json
 {
-  "$id": "#/columns-schema.json",
-  "type": "array",
-  "title": "The column names",
-  "description": "The name of the columns",
-  "items": {
-    "$id": "#/properties/columns/items",
-    "type": "string",
-    "title": "Column name",
-    "examples": [
-      "id",
-      "user_name",
-      "registration_date"
-    ],
-    "pattern": "^[a-zA-Z_$0-9]"
-  },
-  "minItems": 1,
-  "uniqueItems": true
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "#/columns-schema.json",
+    "type": "array",
+    "title": "The column names",
+    "description": "The name of the columns",
+    "items": {
+        "$id": "#/properties/columns/items",
+        "type": "string",
+        "title": "Column name",
+        "examples": [
+            "id",
+            "user_name",
+            "registration_date"
+        ],
+        "pattern": "^[a-zA-Z_$0-9]"
+    },
+    "minItems": 1,
+    "uniqueItems": true
 }
 ```
 
@@ -212,18 +258,32 @@ The following schemas are used when inserting data, using the `Urabe Class`
 
 ```json
 {
-  "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "#/table-records-schema.json",
-  "type": "array",
-  "title": "A collection of table records",
-  "description": "Define more than one table record",
-  "items": {
-    "$id": "#/properties/items/table-record",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "#/table-record-schema.json",
     "type": "object",
     "title": "A table record",
     "description": "The definition of a table record, pairing column name with its value",
-    "$ref": "#/table-record-schema.json"
-  },
-  "minItems": 1
+    "patternProperties": {
+        "^[a-zA-Z_$0-9]+": {
+            "type": [
+                "integer",
+                "number",
+                "string",
+                "boolean",
+                "null"
+            ]
+        }
+    },
+    "examples": [
+        {
+            "U_NAME": "Mike",
+            "U_PASS": "pass123"
+        },
+        {
+            "id": 2,
+            "user_name": "Mike",
+            "registration_date": null
+        }
+    ]
 }
 ```
