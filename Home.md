@@ -18,7 +18,7 @@ This is a quick guide to install OCI in windows. These library is need to access
 
 ### Download Oracle Instant Client [[1](http://www.oracle.com/technetwork/articles/technote-php-instant-084410.html)]:
 
-Preferably 32 bit, 32 bit will also work on 64 bit machines. The client can be downloaded from [here](http://www.oracle.com/technetwork/topics/winsoft-085727.html).
+Preferably 32 bit, 32 bit will also work on 64 bit machines. The client can be downloaded from here [x32](http://www.oracle.com/technetwork/topics/winsoft-085727.html), [x64](https://www.oracle.com/mx/database/technologies/instant-client/winx64-64-downloads.html).
 
 Use version that matches the installed oci8, example use version 11 of the client if you have `extension=php_oci8_11.g.dll` otherwise it won't work with version 12. 
 
