@@ -16,7 +16,7 @@ It is recommended only change the Errors section, if the constant has % symbol i
 ## Oracle Call Interface (OCI) — Installation and configuration
 This is a quick guide to install OCI in windows. These library is need to access Oracle Database `12c`,`11g`,`10g`,`9i` and `8i`. 
 
-### Download Oracle Instant Client [[1](http://www.oracle.com/technetwork/articles/technote-php-instant-084410.html)]:
+### Download Oracle Instant Client [[1](https://docs.moodle.org/311/en/Installing_Oracle_for_PHP)]:
 
 Preferably 32 bit, 32 bit will also work on 64 bit machines. The client can be downloaded from here [x32](http://www.oracle.com/technetwork/topics/winsoft-085727.html), [x64](https://www.oracle.com/mx/database/technologies/instant-client/winx64-64-downloads.html).
 
